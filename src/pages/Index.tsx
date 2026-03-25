@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CalendarDays, Pill, LayoutDashboard, FileText, Brain } from "lucide-react";
 import { useEpilepsyData } from "@/hooks/useEpilepsyData";
 import { SeizureCalendar } from "@/components/SeizureCalendar";
+import { SeizureImport } from "@/components/SeizureImport";
 import { SeizureDialog } from "@/components/SeizureDialog";
 import { MedList } from "@/components/MedList";
 import { Dashboard } from "@/components/Dashboard";
