@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CalendarDays, Pill, LayoutDashboard, FileText, Brain } from "lucide-react";
 import { useEpilepsyData } from "@/hooks/useEpilepsyData";
 import { SeizureCalendar } from "@/components/SeizureCalendar";
+import { SeizureImport } from "@/components/SeizureImport";
 import { SeizureDialog } from "@/components/SeizureDialog";
 import { MedList } from "@/components/MedList";
 import { Dashboard } from "@/components/Dashboard";
@@ -85,12 +86,15 @@ const Index = () => {
         )}
 
         {activeTab === "calendar" && (
-          <SeizureCalendar
-            seizureDates={seizureDates}
-            onDateClick={handleDateClick}
-            currentMonth={currentMonth}
-            onMonthChange={setCurrentMonth}
-          />
+          <div className="space-y-4">
+            <SeizureCalendar
+              seizureDates={seizureDates}
+              onDateClick={handleDateClick}
+              currentMonth={currentMonth}
+              onMonthChange={setCurrentMonth}
+            />
+            <SeizureImport onImport={data.importSeizures} />
+          </div>
         )}
 
         {activeTab === "medications" && (

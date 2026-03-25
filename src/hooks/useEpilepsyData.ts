@@ -12,6 +12,13 @@ export function useEpilepsyData() {
     setSeizures((prev) => [...prev, { ...seizure, id: crypto.randomUUID() }]);
   }, [setSeizures]);
 
+  const importSeizures = useCallback((seizures: Omit<SeizureNote, "id">[]) => {
+    setSeizures((prev) => [
+      ...prev,
+      ...seizures.map((s) => ({ ...s, id: crypto.randomUUID() })),
+    ]);
+  }, [setSeizures]);
+
   const updateSeizure = useCallback((id: string, data: Partial<SeizureNote>) => {
     setSeizures((prev) => prev.map((s) => (s.id === id ? { ...s, ...data } : s)));
   }, [setSeizures]);
@@ -104,6 +111,7 @@ export function useEpilepsyData() {
     seizures,
     medications,
     addSeizure,
+    importSeizures,
     updateSeizure,
     deleteSeizure,
     getSeizuresForDate,
