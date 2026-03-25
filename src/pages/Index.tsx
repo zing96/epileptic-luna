@@ -86,12 +86,15 @@ const Index = () => {
         )}
 
         {activeTab === "calendar" && (
-          <SeizureCalendar
-            seizureDates={seizureDates}
-            onDateClick={handleDateClick}
-            currentMonth={currentMonth}
-            onMonthChange={setCurrentMonth}
-          />
+          <div className="space-y-4">
+            <SeizureCalendar
+              seizureDates={seizureDates}
+              onDateClick={handleDateClick}
+              currentMonth={currentMonth}
+              onMonthChange={setCurrentMonth}
+            />
+            <SeizureImport onImport={data.importSeizures} />
+          </div>
         )}
 
         {activeTab === "medications" && (

@@ -111,6 +111,7 @@ export function useEpilepsyData() {
     seizures,
     medications,
     addSeizure,
+    importSeizures,
     updateSeizure,
     deleteSeizure,
     getSeizuresForDate,
