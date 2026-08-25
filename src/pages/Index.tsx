@@ -27,6 +27,7 @@ const Index = () => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   const data = useEpilepsyData();
+  const { user, signOut } = useAuth();
 
   const seizureDates = data.getSeizureDatesForMonth(
     currentMonth.getFullYear(),
@@ -46,11 +47,18 @@ const Index = () => {
             <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
               <Brain className="h-5 w-5 text-primary-foreground" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-lg font-bold text-card-foreground leading-tight">Epilepsy Journal</h1>
-              <p className="text-xs text-muted-foreground">Track, manage, and share</p>
+              <p className="text-xs text-muted-foreground truncate">{user?.email ?? "Track, manage, and share"}</p>
             </div>
+            <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground" onClick={signOut}>
+              <LogOut className="h-4 w-4 mr-1.5" />
+              Sign out
+            </Button>
           </div>
+        </div>
+      </header>
+
         </div>
       </header>
 
