@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { CalendarDays, Pill, LayoutDashboard, FileText, Brain } from "lucide-react";
+import { CalendarDays, Pill, LayoutDashboard, FileText, Brain, LogOut } from "lucide-react";
 import { useEpilepsyData } from "@/hooks/useEpilepsyData";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
 import { SeizureCalendar } from "@/components/SeizureCalendar";
 import { SeizureImport } from "@/components/SeizureImport";
 import { SeizureDialog } from "@/components/SeizureDialog";
@@ -8,6 +10,7 @@ import { MedList } from "@/components/MedList";
 import { Dashboard } from "@/components/Dashboard";
 import { ReportView } from "@/components/ReportView";
 import { cn } from "@/lib/utils";
+
 
 type Tab = "calendar" | "medications" | "dashboard" | "report";
 
