@@ -14,106 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      journal_invites: {
-        Row: {
-          created_at: string
-          email: string
-          id: string
-          invited_by: string
-          journal_id: string
-          role: Database["public"]["Enums"]["journal_role"]
-          status: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          id?: string
-          invited_by: string
-          journal_id: string
-          role?: Database["public"]["Enums"]["journal_role"]
-          status?: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          id?: string
-          invited_by?: string
-          journal_id?: string
-          role?: Database["public"]["Enums"]["journal_role"]
-          status?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "journal_invites_journal_id_fkey"
-            columns: ["journal_id"]
-            isOneToOne: false
-            referencedRelation: "journals"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      journal_members: {
-        Row: {
-          created_at: string
-          id: string
-          journal_id: string
-          role: Database["public"]["Enums"]["journal_role"]
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          journal_id: string
-          role?: Database["public"]["Enums"]["journal_role"]
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          journal_id?: string
-          role?: Database["public"]["Enums"]["journal_role"]
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "journal_members_journal_id_fkey"
-            columns: ["journal_id"]
-            isOneToOne: false
-            referencedRelation: "journals"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      journals: {
-        Row: {
-          created_at: string
-          id: string
-          name: string
-          owner_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          name?: string
-          owner_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          name?: string
-          owner_id?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       medications: {
         Row: {
           created_at: string
@@ -121,7 +21,6 @@ export type Database = {
           end_date: string | null
           frequency: string
           id: string
-          journal_id: string | null
           name: string
           side_effects: string
           start_date: string
@@ -134,7 +33,6 @@ export type Database = {
           end_date?: string | null
           frequency?: string
           id?: string
-          journal_id?: string | null
           name: string
           side_effects?: string
           start_date?: string
@@ -147,22 +45,13 @@ export type Database = {
           end_date?: string | null
           frequency?: string
           id?: string
-          journal_id?: string | null
           name?: string
           side_effects?: string
           start_date?: string
           updated_at?: string
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "medications_journal_id_fkey"
-            columns: ["journal_id"]
-            isOneToOne: false
-            referencedRelation: "journals"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       seizures: {
         Row: {
@@ -170,7 +59,6 @@ export type Database = {
           date: string
           duration: string
           id: string
-          journal_id: string | null
           notes: string
           time: string
           triggers: string
@@ -183,7 +71,6 @@ export type Database = {
           date: string
           duration?: string
           id?: string
-          journal_id?: string | null
           notes?: string
           time?: string
           triggers?: string
@@ -196,7 +83,6 @@ export type Database = {
           date?: string
           duration?: string
           id?: string
-          journal_id?: string | null
           notes?: string
           time?: string
           triggers?: string
@@ -204,41 +90,17 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "seizures_journal_id_fkey"
-            columns: ["journal_id"]
-            isOneToOne: false
-            referencedRelation: "journals"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      bootstrap_journals: { Args: never; Returns: undefined }
-      can_edit_journal: {
-        Args: { _journal_id: string; _user_id: string }
-        Returns: boolean
-      }
-      is_journal_member: {
-        Args: { _journal_id: string; _user_id: string }
-        Returns: boolean
-      }
-      is_journal_owner: {
-        Args: { _journal_id: string; _user_id: string }
-        Returns: boolean
-      }
-      journal_role_of: {
-        Args: { _journal_id: string; _user_id: string }
-        Returns: Database["public"]["Enums"]["journal_role"]
-      }
+      [_ in never]: never
     }
     Enums: {
-      journal_role: "owner" | "editor" | "viewer"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -365,8 +227,6 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      journal_role: ["owner", "editor", "viewer"],
-    },
+    Enums: {},
   },
 } as const
