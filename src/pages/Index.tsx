@@ -59,9 +59,6 @@ const Index = () => {
         </div>
       </header>
 
-        </div>
-      </header>
-
       {/* Tab navigation */}
       <nav className="bg-card border-b sticky top-[73px] z-20 no-print">
         <div className="container max-w-4xl mx-auto px-4">

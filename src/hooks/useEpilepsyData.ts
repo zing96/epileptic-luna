@@ -2,6 +2,7 @@ import { SeizureNote, Medication } from "@/types/epilepsy";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { differenceInDays, subDays, format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 
@@ -176,7 +177,7 @@ export function useEpilepsyData() {
   }, [user, refresh]);
 
   const updateMedication = useCallback(async (id: string, data: Partial<Medication>) => {
-    const patch: Record<string, unknown> = {};
+    const patch: TablesUpdate<"medications"> = {};
     if (data.name !== undefined) patch.name = data.name;
     if (data.dosage !== undefined) patch.dosage = data.dosage;
     if (data.frequency !== undefined) patch.frequency = data.frequency;
