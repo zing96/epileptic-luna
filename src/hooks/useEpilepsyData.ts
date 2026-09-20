@@ -198,7 +198,7 @@ export function useEpilepsyData() {
     });
     if (error) return toast.error("Could not save medication");
     await refresh();
-  }, [user, refresh]);
+  }, [user, refresh, ensureJournal]);
 
   const updateMedication = useCallback(async (id: string, data: Partial<Medication>) => {
     const patch: TablesUpdate<"medications"> = {};
