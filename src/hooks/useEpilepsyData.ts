@@ -93,6 +93,7 @@ export function useEpilepsyData() {
   useEffect(() => {
     if (!user) return;
     const run = async () => {
+      const jid = await ensureJournal();
       const flagKey = `${MIGRATION_FLAG}-${user.id}`;
       if (!localStorage.getItem(flagKey)) {
         try {
@@ -102,6 +103,7 @@ export function useEpilepsyData() {
             await supabase.from("seizures").insert(
               localSeizures.map((s) => ({
                 user_id: user.id,
+                journal_id: jid,
                 date: s.date,
                 time: s.time ?? "",
                 duration: s.duration ?? "",
@@ -115,6 +117,7 @@ export function useEpilepsyData() {
             await supabase.from("medications").insert(
               localMeds.map((m) => ({
                 user_id: user.id,
+                journal_id: jid,
                 name: m.name,
                 dosage: m.dosage ?? "",
                 frequency: m.frequency ?? "",
@@ -135,7 +138,7 @@ export function useEpilepsyData() {
       await refresh();
     };
     run();
-  }, [user, refresh]);
+  }, [user, refresh, ensureJournal]);
 
   useEffect(() => {
     if (!user) {
@@ -148,17 +151,19 @@ export function useEpilepsyData() {
   // Seizure CRUD
   const addSeizure = useCallback(async (seizure: Omit<SeizureNote, "id">) => {
     if (!user) return;
-    const { error } = await supabase.from("seizures").insert({ ...seizure, user_id: user.id });
+    const jid = await ensureJournal();
+    const { error } = await supabase.from("seizures").insert({ ...seizure, user_id: user.id, journal_id: jid });
     if (error) return toast.error("Could not save entry");
     await refresh();
-  }, [user, refresh]);
+  }, [user, refresh, ensureJournal]);
 
   const importSeizures = useCallback(async (rows: Omit<SeizureNote, "id">[]) => {
     if (!user) return;
-    const { error } = await supabase.from("seizures").insert(rows.map((s) => ({ ...s, user_id: user.id })));
+    const jid = await ensureJournal();
+    const { error } = await supabase.from("seizures").insert(rows.map((s) => ({ ...s, user_id: user.id, journal_id: jid })));
     if (error) return toast.error("Import failed");
     await refresh();
-  }, [user, refresh]);
+  }, [user, refresh, ensureJournal]);
 
   const updateSeizure = useCallback(async (id: string, data: Partial<SeizureNote>) => {
     const { id: _omit, ...rest } = data as SeizureNote;
@@ -180,8 +185,10 @@ export function useEpilepsyData() {
   // Medication CRUD
   const addMedication = useCallback(async (med: Omit<Medication, "id">) => {
     if (!user) return;
+    const jid = await ensureJournal();
     const { error } = await supabase.from("medications").insert({
       user_id: user.id,
+      journal_id: jid,
       name: med.name,
       dosage: med.dosage,
       frequency: med.frequency,
