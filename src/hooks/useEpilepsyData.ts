@@ -52,7 +52,24 @@ export function useEpilepsyData() {
   const { user } = useAuth();
   const [seizures, setSeizures] = useState<SeizureNote[]>([]);
   const [medications, setMedications] = useState<Medication[]>([]);
+  const [journalId, setJournalId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const ensureJournal = useCallback(async () => {
+    if (!user) return null;
+    if (journalId) return journalId;
+    await supabase.rpc("bootstrap_journals");
+    const { data } = await supabase
+      .from("journal_members")
+      .select("journal_id, role")
+      .eq("user_id", user.id)
+      .order("role", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    const id = data?.journal_id ?? null;
+    setJournalId(id);
+    return id;
+  }, [user, journalId]);
 
   const refresh = useCallback(async () => {
     if (!user) {
