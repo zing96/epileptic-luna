@@ -1,66 +1,32 @@
-# Seizure Care Journal
+# Epilepsy Journal
 
-> Role: Act as a Senior Full-Stack Developer and UI/UX Designer specializing in healthcare applications.
+The first iteration of a seizure-care product. It is a structured journal for logging seizure events and medications, with a printable report for a clinician. It is an unfinished prototype.
 
-> Task: Build a high-performance, responsive React web app using Tailwind CSS for an "Epilepsy Management Journal."
+The second iteration, which moves from logging to pattern analysis, is the [AI Seizure Event Tracker](https://github.com/zing96/pixel-perfect-render-6973).
 
-> Core Features:
+Live prototype: https://journal.gavinz.work (an account is required to view data)
 
->  * Monthly Calendar Dashboard: >    - Use a clean, interactive calendar interface.
+## What it does
 
->    * Users should be able to click any date to add "Seizure Notes" (Time, Duration, Type, Triggers).
+- Monthly calendar where each day can hold seizure notes (time, duration, type, triggers), with days that have activity marked.
+- Medication management with current and historical lists: drug, dosage, frequency, start and optional end date, and side effects.
+- CSV import for existing seizure records.
+- A summary view and printable report intended for a neurologist visit.
+- Account sign-in with cloud persistence, so records sync across devices.
 
->    * Visually mark days with seizure activity using a distinct color (e.g., a soft red dot).
+## How it relates to the tracker
 
->  * Medication Management System: >    - Create a CRUD (Create, Read, Update, Delete) system for medications.
+The journal records events. The tracker adds timing capture, pattern analysis with cited evidence, and a vet report on top of that idea.
 
->    * Fields needed: Drug Name, Dosage (mg), Frequency (e.g., BID), Start Date, and an optional "End Date."
+## Stack
 
->    * Include a "Side Effects" text field for each medication.
+React, TypeScript, Vite, Tailwind CSS, and Supabase for authentication and storage.
 
->    * Display "Current Medications" and "Historical Medications" in separate, organized lists.
-
->  * The "Neurologist View" (Summary Dashboard):
-
->    * A compact, read-only summary section at the top.
-
->    * Display key stats: "Days Seizure Free," "Seizures in last 30 days," and a "Current Meds" overview.
-
->    * Include a simple line chart (using Recharts or similar) showing seizure frequency over the last 3 months.
-
->  * Export Functionality: >    - Add a button to "Generate Report" that formats all the above data into a clean, printable layout.
-
-> Technical Specifics:
-
->  * Framework: React with Vite.
-
->  * Styling: Tailwind CSS with a "Medical/Calm" aesthetic (use soft blues, greys, and plenty of whitespace).
-
->  * Icons: Use Lucide-React for intuitive navigation icons.
-
->  * Data Persistence: For now, use localStorage to save data so it persists on my browser, but structure the code so I can easily swap in a real database (like Supabase) later.
-
->  * Code Quality: Ensure the code is modular, with separate components for the Calendar, MedList, and Dashboard.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://epileptic-luna.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b3824efc-ff6d-4db4-b267-3214386c5e1b).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+A Supabase project is required. See `src/integrations/supabase`.
